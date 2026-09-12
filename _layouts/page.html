@@ -1,14 +1,14 @@
 ---
 layout: template
 ---
-<article class="h-entry mx-2" itemscope itemtype="http://schema.org/BlogPosting">
+<article class="h-entry mx-2" itemscope itemtype="http://schema.org/WebPage">
 
     <header>
         <a class="u-url d-none" href="{{ page.url | relative_url }}" hidden></a>
-        <h3 class="p-name" itemprop="name headline">{{ page.title | escape }}</h3>
+        <h3 class="p-name" itemprop="name">{{ page.title | escape }}</h3>
     </header>
 
-    <div class="e-content" itemprop="articleBody">
+    <div class="e-content" itemprop="mainContentOfPage">
         {{ content }}
 
         {%- if page.signoff != false -%}
@@ -31,11 +31,13 @@ layout: template
         {%- endif -%}
     </div>
 
-    <hr class="mx-2" />
-
-    {%- if site.disqus.shortname -%}
-    {%- include disqus_comments.html -%}
+    {%- if page.seo.date_modified -%}
+    <p class="small text-muted">
+        Updated:
+        <time datetime="{{ page.seo.date_modified | date_to_xmlschema }}" itemprop="dateModified">
+            {{ page.seo.date_modified | date: site.date_format }}
+        </time>
+    </p>
     {%- endif -%}
 
-    {%- include footer.html -%}
 </article>

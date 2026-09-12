@@ -20,13 +20,8 @@ layout: template
       {%- endif -%}
     </div>
   </li>
-  {% assign divisible = forloop.index | modulo: 3 %}
-  {% if divisible == 0 %}
-  <li>
-  </li>
-  {%- endif -%}
+  <hr style="border-style: dotted;" class="mx-2" />
   {%- endfor -%}
 </ul>
-<hr/>
 <p class="rss-subscribe text-center mb-0">Subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
 {%- endif -%}
