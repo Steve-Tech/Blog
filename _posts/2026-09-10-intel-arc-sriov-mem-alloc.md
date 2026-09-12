@@ -31,7 +31,7 @@ This is [documented here](https://docs.kernel.org/admin-guide/abi-testing.html#a
 
 #### DebugFS (Kernel 6.19 and above)
 
-This is a little bit more complicated, though it requires debugfs to be mounted.
+This is a little bit more complicated, and it requires debugfs to be mounted.
 
 ##### Simple way
 
@@ -42,7 +42,7 @@ For an easy shortcut, enable your VFs first, this will allow auto provisioning t
 echo 1 | sudo tee /sys/kernel/debug/dri/0000\:??\:??.0/sriov/restore_auto_provisioning
 # Enable the VFs
 echo 7 | sudo tee /sys/bus/pci/drivers/xe/0000\:??\:??.0/sriov_numvfs
-# Set the memory split, this will disable auto provisioning but current values are kept
+# Set the memory allocation, this will disable auto provisioning but current values are kept
 echo 2147483648 | sudo tee /sys/kernel/debug/dri/0000\:??\:??.0/sriov/vf*/tile0/gt0/lmem_quota
 ```
 
@@ -50,16 +50,16 @@ Replace `2147483648` (2 GiB) with the amount of memory you want to allocate to t
 
 ##### Advanced way
 
-If you want to change the memory split without enabling the VFs first, you have to also configure the GGTT and GuC contexts/doorbells.
+If you want to change the memory allocation without enabling the VFs first, you have to also configure the GGTT and GuC contexts/doorbells.
 
 ```sh
 # Check your available GGTT size, this will be the amount you divide between your VFs
 sudo grep ^avail /sys/kernel/debug/dri/0000\:??\:??.0/sriov/pf/tile0/ggtt_available
-# Set the GGTT size to allocate in bytes (e.g. 512MiB)
+# Set the amount of GGTT to allocate in bytes (e.g. 512MiB)
 echo 536870912 | sudo tee /sys/kernel/debug/dri/0000\:??\:??.0/sriov/vf*/tile0/gt0/ggtt_quota
 # Set the amount of VRAM you want to allocate in bytes (e.g. 2GiB)
 echo 2147483648 | sudo tee /sys/kernel/debug/dri/0000\:??\:??.0/sriov/vf*/tile0/gt0/lmem_quota
-# Set the amount of GuC contexts and doorbells you want to allocate
+# Set the amount of GuC contexts and doorbells to allocate
 echo 8192 | sudo tee /sys/kernel/debug/dri/0000\:??\:??.0/sriov/vf*/tile0/gt0/contexts_quota
 echo 32 | sudo tee /sys/kernel/debug/dri/0000\:??\:??.0/sriov/vf*/tile0/gt0/doorbells_quota
 echo 8192 | sudo tee /sys/kernel/debug/dri/0000\:??\:??.0/sriov/vf*/tile0/gt1/contexts_quota
@@ -112,12 +112,12 @@ This is untested, and is based on this [patch set](https://lore.kernel.org/all/2
 
 ```sh
 # Check your available GGTT size, this will be the amount you divide between your VFs
-sudo grep ^avail /sys/kernel/debug/dri/0/gt0/pf/ggtt_available
-# Set the GGTT size to allocate in bytes (e.g. 512MiB)
+sudo cat /sys/kernel/debug/dri/0/gt0/pf/ggtt_available
+# Set the amount of GGTT to allocate in bytes (e.g. 512MiB)
 echo 536870912 | sudo tee /sys/kernel/debug/dri/0/gt0/vf*/ggtt_quota
 # Set the amount of VRAM you want to allocate in bytes (e.g. 2GiB)
 echo 2147483648 | sudo tee /sys/kernel/debug/dri/0/gt0/vf*/lmem_quota
-# Set the amount of GuC contexts and doorbells you want to allocate
+# Set the amount of GuC contexts and doorbells to allocate
 echo 8192 | sudo tee /sys/kernel/debug/dri/0/gt0/vf*/contexts_quota
 echo 32 | sudo tee /sys/kernel/debug/dri/0/gt0/vf*/doorbells_quota
 echo 8192 | sudo tee /sys/kernel/debug/dri/0/gt1/vf*/contexts_quota
@@ -134,3 +134,4 @@ The old i915 driver also has similar functionality, refer to [Intel's documentat
 
 * If you are using a root shell, you can replace `| sudo tee` with `>`.
 * systemd-tmpfiles is a useful way to set these values on boot.
+* Code 43 in Windows may mean something isn't allocated correctly. Check `dmesg` to make sure `GGTT`, `LMEM`, and `GT0` & `GT1` GuC contexts/doorbells are all provisioned correctly. Try a different method if you are having issues.
