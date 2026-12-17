@@ -11,8 +11,6 @@ If it's not obvious, this is for cards that support SR-IOV, nothing here will en
 
 #### SysFS (Kernel 7.1 and above)
 
-**This is untested as Proxmox is on 7.0 at the time of writing.** I will try to update this when I can.
-
 The amount of memory allocated to each VF can be adjusted by writing to the following file:
 
 ```sh
@@ -130,7 +128,7 @@ echo 7 | sudo tee /sys/bus/pci/drivers/xe/0000\:??\:??.0/sriov_numvfs
 
 The old i915 driver also has similar functionality, refer to [Intel's documentation](https://cdrdv2-public.intel.com/774119/intel-data-center-gpuflexseries-virtualization-guide.pdf) for more information. They even provide a script!
 
-#### Notes
+#### Additional Notes
 
 * If you are using a root shell, you can replace `| sudo tee` with `>`.
 * systemd-tmpfiles is a useful way to set these values on boot.

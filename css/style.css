@@ -171,6 +171,12 @@ code:not(pre>code)::before, code:not(pre>code)::after {
     content: '`';
 }
 
+blockquote {
+    color: var(--bs-gray-600);
+    border-left: 2px solid var(--bs-gray-500);
+    padding-left: 1rem;
+}
+
 @media (max-width: 575.98px) {
     .container>.corners {
         border-radius: 0 0 2rem 2rem;
@@ -223,6 +229,11 @@ code:not(pre>code)::before, code:not(pre>code)::after {
 
     a:hover {
         color: var(--bs-primary);
+    }
+
+    blockquote {
+        color: var(--bs-gray-500);
+        border-left: 2px solid var(--bs-gray-600);
     }
 }
 
