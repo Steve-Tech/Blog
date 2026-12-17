@@ -36,3 +36,5 @@ gem "down"
 
 # Downgrade for Debian's Ruby 3.1
 gem "ffi", "~> 1.16.3", :platforms => [:ruby_31]
+# bigdecimal is not part of the default gems starting from Ruby 3.4.0
+gem "bigdecimal"
